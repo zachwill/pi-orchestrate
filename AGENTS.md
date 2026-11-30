@@ -15,25 +15,9 @@ Update the README when a change affects human setup, usage, or consequential exp
 
 Change the owning boundary rather than adding cross-layer shortcuts. Paths below are relative to `extension/`.
 
-| Module | Responsibility |
-| --- | --- |
-| `catalog/definition.ts` | Worker and catalog types, supported tools, catalog construction and lookup |
-| `catalog/discovery.ts` | Definition parsing, trusted discovery, precedence, and diagnostics |
-| `orchestration/model.ts` | Worker/run records, IDs, worker-status transitions, and task-size limits |
-| `orchestration/admission.ts` | Task, worker-reference, and model preflight |
-| `orchestration/settlement.ts` | Settlement schemas, persisted decoding, and transport projections |
-| `orchestration/service.ts` | Admitted work, concurrency, cancellation, interactive generations, retained sessions, and settlement publication |
-| `worker/session.ts` | Direct child sessions, lineage, inherited resources and authentication, prompting, observation, and disposal |
-| `worker/child-sessions.ts` | Process-level child-session acquisition, adoption, reclamation, and shutdown |
-| `parent/contract.ts` | Parent guidance and trusted catalog insertion |
-| `parent/dispatch-policy.ts` | Tool-call grouping, dispatch mode, and synthesis-group classification |
-| `parent/delivery.ts` | Owner bindings, queued result delivery, and grouped synthesis |
-| `parent/worker-context.ts` | Bounded, owner-filtered transient worker context |
-| `parent/process-host.ts` | Process host, Effect composition, Pi-facing adapters, and attachment lifetime |
-| `pi/tools.ts` | Public tool schemas, execution adapters, and streaming updates |
-| `pi/tool-renderer.ts`, `pi/presentation.ts`, `pi/tui.ts` | Tool rendering, result/status presentation, and shared width-safe UI helpers, respectively |
-| `package-root.ts` | Installed package-root resolution |
-| `index.ts` | Lifecycle hooks and composition; not orchestration policy |
+- `parent/dispatch-policy.ts` decides which calls share a result group. `parent/delivery.ts` decides when and where results arrive.
+- `worker/session.ts` owns a child session. `worker/child-sessions.ts` owns process-wide child acquisition, adoption, and cleanup. `parent/process-host.ts` owns the process host and parent attachments.
+- `index.ts` wires lifecycle hooks. Keep orchestration policy in the owning module.
 
 ## Invariants
 

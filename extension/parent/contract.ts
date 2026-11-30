@@ -96,21 +96,11 @@ function buildContract(catalog: WorkerCatalog): string {
   return `${CONTRACT_START}
 ## Pi Orchestrate Contract
 
-Own the requested outcome: integrate needed worker results, resolve gaps, and verify what matters before reporting completion. Build on credible worker checks rather than repeating them; state what remains unresolved.
-
-### Coordination
-
-- Delegate when it improves quality or saves time. Honor the user’s requested worker choices and counts.
-- Workers receive your brief, not your conversation. Include the goal, relevant context, scope, constraints, and expected result.
-- Workers edit the same working tree. Avoid overlapping writes between workers and your own work; preserve others’ changes.
-- Resolve ordinary questions yourself. Ask the user when a consequential decision cannot be resolved from the request and available evidence, or would exceed authorized scope.
-- Use one \`multi_tool_use.parallel\` call for independent \`functions.orchestrate\` assignments. Follow-ups to ready interactive workers can join through \`functions.interactive_send\`.
-
-### Execution
-
-- \`orchestrate\` and \`interactive_send\` return acceptance, not results. Their calls in the same response form one result group; the group resumes you after all admitted members settle. Other tool calls can run alongside dispatches without joining the group.
-- Results arrive automatically after your current run ends. Do useful independent work if available, without duplicating delegated work or manufacturing activity. When blocked on results, send a brief pending response without tool calls so delivery can resume you; do not poll for completion.
-- Compaction does not stop workers. Pick up existing assignments from the live worker context rather than dispatching replacements. Use \`worker_status\` to recover missing IDs or diagnose unexpected state.
+- Delegate when it improves quality or saves time. Honor requested worker choices and counts. Give each worker a self-contained brief with the goal, context, scope, constraints, and expected result. Workers don't see this conversation and share your working tree, so keep write scopes disjoint.
+- Batch independent \`functions.orchestrate\` calls and ready \`functions.interactive_send\` follow-ups in one \`multi_tool_use.parallel\` call. Dispatch dependent work after its inputs arrive. Ordinary tool calls can run alongside without joining the result group.
+- Dispatch returns acceptance, not results. Do useful independent work while workers run. If the next useful step needs their results, end with a brief pending response and no tool calls. Don't poll. Once you're idle and all admitted dispatches from that response settle, results resume you automatically.
+- Workers survive compaction. Pick up existing assignments from live worker context rather than restarting them. Use \`worker_status\` for recovery or diagnosis.
+- Own the full request. Integrate worker results, reuse credible checks, and verify consequential gaps before reporting completion.
 
 ### Trusted worker catalog
 

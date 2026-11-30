@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { createSequentialIdFactories, type WorkerOutcome } from "../../extension/orchestration/model.ts";
 import {
+  DELIVERY_PARENT_INSTRUCTIONS,
   DELIVERY_TRUNCATION_MARKER,
   DeliveryCoordinator,
   MAX_DELIVERY_MARKDOWN_BYTES,
@@ -153,8 +154,8 @@ describe("DeliveryCoordinator worker settlements", () => {
       synthesisGroupSize: 2,
     }));
     expect(parent.sent.map(({ options }) => options.triggerTurn)).toEqual([false, true]);
-    expect(parent.sent[0]?.message.content).not.toContain("Combine these results");
-    expect(parent.sent[1]?.message.content).toContain("Combine these results with your own work");
+    expect(parent.sent[0]?.message.content).not.toContain(DELIVERY_PARENT_INSTRUCTIONS);
+    expect(parent.sent[1]?.message.content).toEndWith(DELIVERY_PARENT_INSTRUCTIONS);
     expect(parent.sent.map(({ message }) => message.details)).toEqual([
       expect.objectContaining({
         synthesisGroupId: "synthesis-group",

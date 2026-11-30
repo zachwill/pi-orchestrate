@@ -7,7 +7,7 @@ export const MAX_WORKER_DELIVERY_MARKDOWN_BYTES = 16 * 1024;
 export const DELIVERY_TRUNCATION_MARKER =
   "\n\n[Worker result shortened for parent context. The full report is retained in session data and the expanded result view. For more detail, use worker_status to look up the worker's latest report and available transcript path.]";
 export const DELIVERY_PARENT_INSTRUCTIONS =
-  "Combine these results with your own work, resolve material conflicts, check consequential evidence, and complete the user's request.";
+  "Continue the user's request using the relevant worker results.";
 
 export type ParentBindingGeneration = string | number | symbol;
 export type ScheduleIdleRecheck = (recheck: () => void) => () => void;
